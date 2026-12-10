@@ -20,6 +20,15 @@ function completeTask(tasks: Task[], id: number): Task[] {
   );
 }
 
+/** Move one task through todo → in-progress → done. */
+function advanceTask(tasks: Task[], id: number): Task[] {
+  return tasks.map((task) => {
+    if (task.id !== id || task.status === "done") return task;
+    const nextStatus: TaskStatus = task.status === "todo" ? "in-progress" : "done";
+    return { ...task, status: nextStatus };
+  });
+}
+
 /** Return only tasks with the requested status. */
 function filterByStatus(tasks: Task[], status: TaskStatus): Task[] {
   return tasks.filter((task) => task.status === status);
@@ -31,4 +40,4 @@ function deleteTask(tasks: Task[], id: number): Task[] {
 }
 
 export type { Task, TaskStatus };
-export { addTask, completeTask, deleteTask, filterByStatus };
+export { addTask, advanceTask, completeTask, deleteTask, filterByStatus };

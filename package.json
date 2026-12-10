@@ -1,0 +1,13 @@
+{
+  "name": "typetasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small, type-safe task tracker built with TypeScript, HTML, and CSS.",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

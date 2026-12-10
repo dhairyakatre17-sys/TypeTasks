@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="description" content="A calm, focused place to keep your next steps in view." />
+    <title>TypeTasks — make room for what matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="TypeTasks home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>type<span class="brand-light">tasks</span></span>
+        </a>
+        <span class="top-note"><span class="pulse-dot"></span> YOUR SPACE, IN ORDER</span>
+      </header>
+
+      <main id="top" class="layout">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span>01</span> &nbsp;A LITTLE LESS NOISE</p>
+          <h1 id="page-title">Make room for<br /><span>what matters.</span></h1>
+          <p class="intro-copy">One clear next step can change the shape of a day. Put it here, then take it one thing at a time.</p>
+          <div class="today-note"><span class="note-icon" aria-hidden="true">✳</span><span>Progress looks good on you.</span></div>
+        </section>
+
+        <section class="board" aria-label="Task tracker">
+          <div class="board-heading">
+            <div>
+              <p class="eyebrow board-eyebrow">YOUR TASK BOARD</p>
+              <h2>The list</h2>
+            </div>
+            <div class="total-pill"><span id="task-total">0</span><span>items</span></div>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <label class="sr-only" for="title">What would you like to do?</label>
+            <input id="title" name="title" type="text" maxlength="120" placeholder="What would you like to do?" autocomplete="off" required />
+            <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+          </form>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+
+          <div class="filter-row" role="group" aria-label="Filter tasks by status">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" data-count="all">0</span></button>
+            <button class="filter-button" type="button" data-filter="todo" aria-pressed="false">To do <span class="filter-count" data-count="todo">0</span></button>
+            <button class="filter-button" type="button" data-filter="in-progress" aria-pressed="false">In progress <span class="filter-count" data-count="in-progress">0</span></button>
+            <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Done <span class="filter-count" data-count="done">0</span></button>
+          </div>
+
+          <ul id="task-list" class="task-list" aria-live="polite" aria-label="Tasks"></ul>
+          <footer class="board-footer"><span class="footer-spark" aria-hidden="true">✳</span> SMALL STEPS STILL MOVE YOU FORWARD</footer>
+        </section>
+      </main>
+      <footer class="site-footer"><span>TYPE / TASKS</span><span>MADE FOR YOUR NEXT THING</span></footer>
+    </div>
+  </body>
+</html>
